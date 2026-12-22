@@ -30,21 +30,38 @@ img {
 
 .glove {
   position: relative;
-  width: 54%;
-  margin: 0 auto 3%;
+  display: block;
+  width: 56%;
+  margin: 0 auto 4%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* The glove artwork shares the page's black background. */
+.glove:focus-visible {
+  outline: 2px solid #ff83bc;
+  outline-offset: 10px;
+}
+
 .glove::before {
   content: "";
   position: absolute;
-  inset: -52%;
-  background: radial-gradient(closest-side, transparent 17%, #f03a902c 39%, transparent);
+  inset: -55%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #ff569d55, #f03a902e 39%, transparent);
   opacity: .65;
 }
 
-.glove img {
-  mix-blend-mode: lighten;
+.glove svg {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 h1 {
@@ -84,40 +101,12 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .glove {
-    animation: float 6.4s ease-in-out infinite;
-  }
-
   .glove::before {
-    animation: breathe 6.4s ease-in-out infinite;
+    animation: breathe 4.8s ease-in-out infinite;
   }
-
-  @supports (mask-mode: luminance) {
-    .glove::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      mask: url("assets/glove.png") center / contain no-repeat luminance;
-      clip-path: inset(5% 7% 6% round 30%);
-      background: linear-gradient(115deg, transparent 41%, #fff8f5 50%, transparent 59%)
-        100% 0 / 320% 100% no-repeat;
-      animation: glint 9.6s ease-in-out infinite;
-    }
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(1.5%) rotate(-2deg); }
-  50% { transform: translateY(-3.5%) rotate(2deg); }
 }
 
 @keyframes breathe {
-  0%, 100% { opacity: .28; }
-  50% { opacity: .92; }
-}
-
-@keyframes glint {
-  0%, 20% { background-position: 100% 0; opacity: 0; }
-  30% { opacity: .55; }
-  40%, 100% { background-position: 0 0; opacity: 0; }
+  0%, 100% { opacity: .36; transform: scale(.9); }
+  50% { opacity: .92; transform: scale(1.06); }
 }

@@ -8,14 +8,58 @@
     <title>BoxShowAI — Coming Soon</title>
     <link rel="canonical" href="https://boxshow.ai/">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/glove.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script defer src="glove.js"></script>
   </head>
   <body>
     <main>
-      <div class="glove" aria-hidden="true">
-        <img src="assets/glove.png" width="640" height="640" alt="">
-      </div>
+      <button class="glove" type="button" aria-label="Play with the BoxShowAI boxing glove">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" fill="#fff6f3">
+          <defs>
+            <path id="star" d="M0 -88 Q9 -12 70 0 Q9 10 0 88 Q-9 10 -70 0 Q-9 -12 0 -88"/>
+            <path id="heart" d="M0 59 C-19 39 -82 5 -59 -36 Q-38 -73 0 -40 Q38 -73 59 -36 C82 5 19 39 0 59"/>
+          </defs>
+          <g class="impact" opacity="0" fill="none" stroke-linecap="round" stroke-width="19">
+            <path stroke="#ff83bc" d="M59 245l-88 -60 M101 173L55 98 M931 155l90 -95 M1005 659l118 39 M897 829l68 77"/>
+            <path stroke="#fff6f3" d="M7 363l-125 -24 M1011 250l98 -45 M986 753l126 85 M48 680l-100 53"/>
+          </g>
+          <g class="mascot">
+            <g class="cuff">
+              <path class="band" d="M201 646 Q204 651 199 663 L170 732 Q135 823 203 868 C252 898 339 933 412 942 Q528 959 563 887 L607 792 Q646 738 665 735 L646 600 L270 549 Z"/>
+              <path class="stripe" d="M248 727 Q367 804 517 820" fill="none" stroke="#ff83bc" stroke-width="42" stroke-linecap="round"/>
+            </g>
+            <g class="body">
+              <path d="M201 646 C142 574 113 510 120 441 C129 326 224 234 332 237 C387 132 492 71 620 71 C799 71 938 219 936 404 C934 572 819 704 665 735 L605 753 L244 647 Z"/>
+              <path fill="#ff83bc" d="M253 640 C239 606 169 549 173 454 C177 361 256 290 326 291 C376 291 409 326 409 375 C409 440 298 461 311 576 C327 497 453 481 450 372 C449 318 418 278 382 256 C430 171 526 127 620 127 C770 127 884 250 883 403 C882 539 784 658 653 682 Q620 688 574 750 C467 750 342 704 253 640Z"/>
+              <g class="face" fill="#060606" transform="translate(654 405)">
+                <g class="blush" fill="#ff488c" opacity="0">
+                  <ellipse cx="-151" cy="76" rx="47" ry="23"/>
+                  <ellipse cx="146" cy="76" rx="47" ry="23"/>
+                </g>
+                <g class="eyes">
+                  <path class="left" transform="translate(-94 0)" d="M-74 -52 L74 5 C50 104 -89 72 -74 -52Z"/>
+                  <path class="right" transform="translate(94 -4) scale(-1 1)" d="M-74 -52 L74 5 C50 104 -89 72 -74 -52Z"/>
+                  <g class="shine" fill="#fff6f3" opacity="0">
+                    <circle cx="-113" cy="-30" r="17"/><circle cx="75" cy="-34" r="17"/>
+                  </g>
+                </g>
+                <g class="mouth" opacity="0">
+                  <path class="smile" fill="none" stroke="#060606" stroke-width="17" stroke-linecap="round" d="M-41 78 Q0 136 41 78"/>
+                  <ellipse class="oh" opacity="0" cx="0" cy="106" rx="25" ry="30"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g class="sparks" opacity="0">
+            <use href="#star" x="1044" y="83"/>
+            <use href="#star" transform="translate(1147 210) scale(.52)" fill="#ff83bc"/>
+          </g>
+          <g class="hearts" opacity="0" fill="#ff83bc">
+            <use href="#heart" transform="translate(972 86) rotate(16)"/>
+            <use href="#heart" transform="translate(1084 181) rotate(28) scale(.58)" fill="#fff6f3"/>
+          </g>
+        </svg>
+      </button>
       <h1><img src="assets/boxshow-ai.png" width="1600" height="203" alt="BoxShowAI"></h1>
       <p>Coming Soon</p>
     </main>
