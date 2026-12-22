@@ -108,6 +108,10 @@
   let start = performance.now() + 620;
   let action = 0, taps = 0, frame;
   function animate(now) {
+    if (reduced.matches) {
+      syncMotion();
+      return;
+    }
     const elapsed = now - start;
     const index = (action + Math.floor(Math.max(0,elapsed)/3500)) % sequence.length;
     draw(sequence[index], Math.max(0,elapsed) % 3500, now);
