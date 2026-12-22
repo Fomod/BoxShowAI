@@ -67,13 +67,22 @@ img {
 h1 {
   position: relative;
   margin: 0;
+  font-size: clamp(.95rem, 1.35vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  color: #ded9dc;
+}
+
+h1 img {
   filter: invert(1);
+  margin-bottom: 5%;
 }
 
 p {
-  margin: 8% 0 0;
+  margin: 5% 0 0;
   padding-left: .4em;
-  color: #ddd5d9;
+  color: #ffabce;
   font-size: clamp(.75rem, 1.05vw, .95rem);
   font-weight: 500;
   letter-spacing: .4em;
@@ -91,7 +100,7 @@ footer {
 
 @media (max-height: 480px) {
   main {
-    width: min(74vw, 62svh);
+    width: min(74vw, 56svh);
     padding-block: .5rem;
   }
 
