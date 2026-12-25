@@ -92,10 +92,29 @@ p {
 footer {
   grid-row: 3;
   align-self: end;
-  padding: 1rem 0 max(1.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.25rem;
+  padding: 0 .5rem max(.875rem, env(safe-area-inset-bottom));
   color: #918c90;
   font-size: .75rem;
   letter-spacing: .035em;
+}
+
+footer nav { display: flex; gap: 1rem; }
+footer a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #c8bdc4;
+  text-decoration: none;
+}
+footer a:is(:hover, :focus-visible) {
+  color: #ffabce;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 @media (max-height: 480px) {
@@ -105,7 +124,7 @@ footer {
   }
 
   footer {
-    padding-block: .5rem max(.75rem, env(safe-area-inset-bottom));
+    padding-block: 0 env(safe-area-inset-bottom);
   }
 }
 
