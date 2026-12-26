@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "L7N3G6U4DX.BoxShow.AI.CyberGame"
+        ],
+        "components": [
+          {
+            "/": "/"
+          }
+        ]
+      }
+    ]
+  }
+}
