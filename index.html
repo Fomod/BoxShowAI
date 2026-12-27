@@ -1,41 +1,227 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-US">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#060606">
-    <title>BoxShowAI | AI Boxing Training App – Coming Soon</title>
-    <meta name="description" content="Meet BoxShowAI, an upcoming AI boxing training app. Tap the pink boxing glove to see it throw a punch, wink, or send you a heart.">
-    <meta name="robots" content="max-image-preview:large">
+    <meta name="theme-color" content="#09090b">
+    <title>BOXSHOW AI | Shadowboxing Goes Arcade</title>
+    <meta name="description" content="Turn a shadowboxing clip into a fighting game replay on iPhone. Compare the original punch with virtual mitts, impact effects and a hit counter.">
     <link rel="canonical" href="https://boxshow.ai/">
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+    <link rel="preload" as="font" href="/assets/ring.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=5">
+    <meta name="robots" content="max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://boxshow.ai/">
-    <meta property="og:site_name" content="BoxShowAI">
+    <meta property="og:site_name" content="BOXSHOW AI">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="BoxShowAI | AI Boxing Training App – Coming Soon">
-    <meta property="og:description" content="Meet BoxShowAI, an upcoming AI boxing training app. Tap the pink boxing glove to see it throw a punch, wink, or send you a heart.">
-    <meta property="og:image" content="https://boxshow.ai/assets/boxshow-preview.png">
+    <meta property="og:title" content="BOXSHOW AI | Shadowboxing Goes Arcade">
+    <meta property="og:description" content="Your punches, a manga intro and virtual mitts. See what BOXSHOW AI does with a single clip on iPhone.">
+    <meta property="og:image" content="https://boxshow.ai/assets/arcade.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The pink BoxShowAI boxing glove winks above the BoxShow AI logo.">
+    <meta property="og:image:alt" content="BOXSHOW AI. Boxing Video FX. Shadowboxing Goes Arcade. A shadowboxer hits a virtual mitt in a burst of pink light.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@BoxShowAI">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "BoxShowAI",
-        "alternateName": "BoxShow AI",
+        "name": "BOXSHOW AI",
+        "alternateName": "BoxShowAI",
+        "headline": "Shadowboxing Goes Arcade.",
         "url": "https://boxshow.ai/",
-        "inLanguage": "en-US"
+        "inLanguage": "en-US",
+        "about": {
+          "@type": "MobileApplication",
+          "name": "BoxShow AI",
+          "operatingSystem": "iOS 18 or later",
+          "applicationCategory": "MultimediaApplication",
+          "description": "Create fighting game replays from vertical shadowboxing videos on iPhone.",
+          "sameAs": [
+            "https://x.com/BoxShowAI",
+            "https://www.youtube.com/@BoxShowAI",
+            "https://www.tiktok.com/@boxshowai"
+          ]
+        }
       }
     </script>
-    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css?v=4">
-    <script defer src="glove.js?v=2"></script>
+    <script src="/glove.js?v=3" defer></script>
   </head>
-  <body>
-    <main>
-      <button class="glove" type="button" aria-label="Play with the BoxShowAI boxing glove">
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead frame">
+      <a class="brand" href="/" aria-label="BoxShow AI home">
+        <img src="/assets/favicon.png" width="42" height="42" alt="">
+        <img src="/assets/wordmark.webp" width="576" height="74" alt="BOXSHOW AI">
+      </a>
+      <nav aria-label="Main">
+        <a class="steps-link" href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="support-link" href="/support.html">Support
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero frame" aria-labelledby="headline">
+        <div class="pitch">
+          <div class="bill">
+            <p class="category">Boxing Video FX</p>
+            <p class="availability">Coming to iPhone</p>
+          </div>
+          <h1 id="headline" class="display"><span>Shadowboxing</span> <span>Goes Arcade.</span></h1>
+        </div>
+        <div class="showcase">
+          <fieldset class="compare">
+            <legend class="sr-only">Compare the same punch before and after BOXSHOW AI</legend>
+            <input type="radio" id="before" name="view" value="before">
+            <input type="radio" id="after" name="view" value="after" checked>
+            <div class="poster">
+              <div class="shot">
+                <picture>
+                  <source type="image/avif" srcset="/assets/punch-small.avif 512w, /assets/punch-medium.avif 832w, /assets/punch.avif 1024w" sizes="(max-width: 767px) min(103vw, 608px), min(53vw, 825px)">
+                  <img class="boxer" src="/assets/punch.webp" srcset="/assets/punch-small.webp 640w, /assets/punch.webp 1024w"
+                    sizes="(max-width: 800px) 100vw, 55vw" alt="A boxer throws a straight punch on an outdoor track." width="1024" height="1536" fetchpriority="high">
+                </picture>
+                <picture>
+                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
+                  <img class="fx target" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
+                    sizes="(max-width: 800px) 130vw, 70vw" alt="A virtual blue mitt meets his fist with a pink flash." width="1080" height="1920" fetchpriority="high">
+                </picture>
+                <picture>
+                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
+                  <img class="fx score" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
+                    sizes="(max-width: 800px) 130vw, 70vw" width="1080" height="1920" alt="The arcade counter reads 10 hits.">
+                </picture>
+              </div>
+            </div>
+            <div class="modes">
+              <label for="before">Before</label>
+              <label for="after">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 2q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM16 0q.4 4 4 4.5-3.6.5-4 4.5-.4-4-4-4.5Q15.6 4 16 0Z"/></svg>
+                After
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="hook">
+          <p>Turn one clip into a fighting game replay. BOXSHOW AI adds virtual mitts, a hit counter and music matched to your moves.</p>
+          <a class="action" href="#intro">See the manga intro
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="intro" aria-labelledby="ink-title">
+        <div class="manga">
+          <div class="frame spread">
+            <div class="panels">
+              <picture>
+                <source type="image/avif" srcset="/assets/guard-small.avif 512w, /assets/guard-medium.avif 900w, /assets/guard.avif 1080w" sizes="(max-width: 767px) min(108vw, 648px), min(46vw, 726px)">
+                <img class="guard" src="/assets/guard.webp" width="1080" height="1080" loading="lazy" fetchpriority="low" alt="The boxer looks at the camera with his hands up.">
+              </picture>
+              <picture>
+                <source type="image/avif" srcset="/assets/manga-small.avif 540w, /assets/manga-medium.avif 900w, /assets/manga.avif 1080w" sizes="(max-width: 767px) min(112vw, 672px), min(48vw, 753px)">
+                <img class="ink" src="/assets/manga.webp" width="1080" height="1920" loading="lazy" fetchpriority="low" alt="The same face drawn in black ink across a manga panel.">
+              </picture>
+            </div>
+            <div class="manga-copy">
+              <p class="eyebrow"><i aria-hidden="true"></i>The opening frame</p>
+              <h2 class="display" id="ink-title">You in ink.</h2>
+              <p>The action freezes. Your face fills a manga panel. BOXSHOW AI draws it from a frame in your clip, right on your iPhone.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how frame" id="how" aria-labelledby="how-title">
+        <div class="instructions">
+          <p class="eyebrow"><i aria-hidden="true"></i>How it works</p>
+          <h2 class="display" id="how-title">Make a round.</h2>
+          <ol>
+            <li>
+              <h3>Pick your clip</h3>
+              <p>Pick a vertical shadowboxing clip from Photos. Trim it to one take of up to 60 seconds.</p>
+            </li>
+            <li>
+              <h3>Find your beat</h3>
+              <p>Choose from 20 tracks or let Auto-match find a beat that fits your punches and footwork.</p>
+            </li>
+            <li>
+              <h3>Tap Create round</h3>
+              <p>Watch your fastest flurry hit in bursts of light and sound. Save to Photos or share straight from the app.</p>
+            </li>
+          </ol>
+          <p class="access">Pick a clip and preview music before you buy. To create rounds, choose Monthly or a one-time Lifetime purchase.</p>
+        </div>
+        <div class="device-art">
+          <div class="device">
+            <img src="/assets/phone.webp" alt="" loading="lazy" fetchpriority="low" width="720" height="1467">
+            <picture>
+              <source type="image/avif" srcset="/assets/preview.avif">
+              <img class="screen" src="/assets/preview.webp" alt="BoxShow on iPhone showing a 15-second clip, Auto-match music and the Create round button." width="720" height="1566" loading="lazy" fetchpriority="low">
+            </picture>
+          </div>
+          <img class="sticker" src="/assets/sticker.webp" width="380" height="380" loading="lazy" fetchpriority="low" alt="">
+          <svg class="glints" viewBox="0 0 100 94" aria-hidden="true">
+            <path d="M60 0Q66 41 100 46Q66 51 60 92Q54 51 20 46Q54 41 60 0Z"/>
+            <path d="M15 55Q17 72 31 74Q17 76 15 94Q13 76 0 74Q13 72 15 55Z"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="faq" class="faq frame" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h2 class="display" id="faq-title">FAQ</h2>
+          <a href="/support.html">Visit Support <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>Which clips work best?</summary>
+            <p>Film one person shadowboxing in portrait orientation. Keep the camera steady and both hands in view. Leave a little room around you so your punches stay in the frame.</p>
+          </details>
+          <details>
+            <summary>Does my clip leave my iPhone?</summary>
+            <p>BOXSHOW AI processes the clip on your iPhone and never receives your footage. You don’t need a BoxShow account. Your original stays intact. If you use iCloud Photos, your Apple settings still apply. <a href="/privacy.html">Read the privacy policy</a>.</p>
+          </details>
+          <details>
+            <summary>What happens to the original sound?</summary>
+            <p>The replay replaces it with the track you choose, plus the sounds of mitts, swings and steps. Your source video keeps its original audio.</p>
+          </details>
+          <details>
+            <summary>Does the hit counter measure my technique?</summary>
+            <p>It estimates punches for the replay and can miss or add hits. It doesn’t measure punching power or grade your form.</p>
+          </details>
+          <details>
+            <summary>What do I need to create a round?</summary>
+            <p>You’ll need an iPhone with iOS 18 or later. You can pick a clip, trim it and preview music before buying. Monthly and Lifetime both unlock unlimited rounds. You’ll see local pricing before confirming with Apple.</p>
+            <p>Already purchased? <a href="/support.html#restore">Restore your access</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="launch frame" aria-labelledby="launch-title">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i>Coming to iPhone</p>
+          <h2 class="display" id="launch-title">Catch the launch.</h2>
+          <nav class="socials" aria-label="Follow BOXSHOW AI">
+            <a href="https://x.com/BoxShowAI">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6.2l5 6.7L19.2 2H22l-7.5 8.4L22.9 22h-6.2l-5.6-7.6L4.3 22H1.4l8.4-9.4zm3.8 2L17.7 20H19L7.1 4z" fill-rule="evenodd"/></svg>
+              <span>@BoxShowAI</span><span class="sr-only"> on X</span>
+            </a>
+            <a href="https://www.youtube.com/@BoxShowAI">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23 7.1a3.3 3.3 0 0 0-2.3-2.3C18.7 4.3 12 4.3 12 4.3s-6.7 0-8.7.5A3.3 3.3 0 0 0 1 7.1a35.9 35.9 0 0 0 0 9.8 3.3 3.3 0 0 0 2.3 2.3c2 .5 8.7.5 8.7.5s6.7 0 8.7-.5a3.3 3.3 0 0 0 2.3-2.3 35.9 35.9 0 0 0 0-9.8ZM9.7 8.6l6.1 3.4-6.1 3.4Z"/></svg>
+              YouTube
+            </a>
+            <a href="https://www.tiktok.com/@boxshowai">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3a5.7 5.7 0 0 0 5 5v3.7a9.2 9.2 0 0 1-5-1.6v6.6a6.7 6.7 0 1 1-7.9-6.6V13a3 3 0 1 0 4.1 2.7V2Z"/></svg>
+              TikTok
+            </a>
+          </nav>
+        </div>
+      <button class="glove" type="button" aria-label="Fist bump the BoxShow AI glove" title="Fist bump" disabled>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" fill="#fff6f3">
           <defs>
             <path id="star" d="M0 -88 Q9 -12 70 0 Q9 10 0 88 Q-9 10 -70 0 Q-9 -12 0 -88"/>
@@ -82,17 +268,15 @@
           </g>
         </svg>
       </button>
-      <h1>
-        <img src="assets/boxshow-ai.png" width="1600" height="203" alt="BoxShowAI">
-        <span>AI for boxing training</span>
-      </h1>
-      <p>Coming Soon</p>
+      </section>
     </main>
-    <footer>
-      <span>BoxShowAI © 2026-2027</span>
-      <nav aria-label="Legal">
-        <a href="/terms.html">Terms</a>
+    <footer class="frame">
+      <span>© 2026 BOXSHOW AI</span>
+      <nav aria-label="Resources">
+        <a href="/support.html">Support</a>
         <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="#top">Back to top ↑</a>
       </nav>
     </footer>
   </body>

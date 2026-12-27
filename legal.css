@@ -1,11 +1,25 @@
+@font-face {
+  font-family: Ring;
+  src: url("/assets/ring.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Keep the narrow title within its column when a browser blocks web fonts. */
+@font-face {
+  font-family: RingFallback;
+  src: local("Arial-BoldMT"), local("Arial Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  size-adjust: 53%;
+}
+
 :root {
   color-scheme: dark;
-  --ink: #fff9f6;
+  --ink: #fff8f3;
   --body: #d1cdd1;
   --muted: #a9a2a8;
-  --accent: #ff87bc;
+  --accent: #ff83bc;
   --rule: #302b2e;
-  background: #060606;
+  background: #09090b;
   color: var(--ink);
   font: 100%/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -24,15 +38,17 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 a { color: var(--accent); text-underline-offset: .21em; }
 a:hover { color: var(--ink); }
 a:focus-visible, summary:focus-visible { outline: .15rem solid var(--accent); outline-offset: .25rem; }
-::selection { color: #060606; background: var(--accent); }
+::selection { color: #09090b; background: var(--accent); }
 .skip {
   position: absolute;
   top: -10rem;
+  z-index: 2;
   padding: .75rem;
-  background: #060606;
+  background: #09090b;
 }
 .skip:focus { top: 1rem; }
 header, .brand, header nav, footer { display: flex; align-items: center; }
+a, summary { touch-action: manipulation; }
 header, footer { justify-content: space-between; gap: 1rem; }
 header {
   border-bottom: 1px solid var(--rule);
@@ -45,6 +61,7 @@ header nav { gap: 1.7rem; }
 header nav a, footer a, ol a {
   display: block;
   font-weight: 550;
+  min-height: 2.75rem;
   color: var(--body);
   text-decoration: none;
   padding-block: .625rem;
@@ -59,7 +76,7 @@ main {
   align-items: start;
   padding-block: 4.25rem 5rem;
 }
-@media (min-height: 46rem) {
+@media (min-height: 54rem) {
   .intro { position: sticky; top: 2.5rem; }
 }
 .date, .contents p {
@@ -70,13 +87,11 @@ main {
   letter-spacing: .115em;
 }
 h1 {
-  font-size: clamp(2.8rem, 4.45vw, 3.7rem);
-  letter-spacing: -.042em;
-  font-weight: 800;
-  line-height: 1.06;
+  font: 400 clamp(2.8rem, 5.45vw, 4.3rem)/1.04 Ring, RingFallback, Impact, sans-serif;
+  text-transform: uppercase;
   margin: .9rem 0 1.25rem;
 }
-h1 svg { width: .5em; margin-left: .2em; fill: var(--accent); vertical-align: .18em; }
+h1 svg { width: .4em; margin-left: .2em; fill: var(--accent); vertical-align: .18em; }
 .lead { max-width: 23rem; color: var(--body); font-size: 1.125rem; line-height: 1.55; }
 .contents { margin-top: 2.5rem; }
 .contents p { color: var(--muted); }
@@ -134,7 +149,7 @@ footer span { margin-right: auto; }
   main { display: block; padding-block: 2.5rem 3.25rem; }
   .intro { position: static; }
   .contents { display: none; }
-  h1 { font-size: clamp(2.32rem, 10.8vw, 3.45rem); margin-block: .7rem 1rem; }
+  h1 { font-size: clamp(2.4rem, 14.3vw, 4.2rem); margin-block: .7rem 1rem; }
   .lead { max-width: none; }
   details {
     display: block;
@@ -160,15 +175,21 @@ footer span { margin-right: auto; }
 @media (max-width: 33rem) {
   header { gap: .5rem; }
   header nav { font-size: .92rem; gap: 1rem; }
+  header nav a { min-width: 2.75rem; text-align: center; }
+  header nav [aria-current] { display: none; }
   .brand { gap: .4rem; }
   .brand img:first-child { width: 1.9rem; height: 1.9rem; }
   .brand img + img { width: min(30vw, 8rem); }
   h2 { font-size: 1.45rem; }
   .lead, section p, ul { font-size: 1.04rem; }
-  footer { row-gap: .5rem; }
+  footer { row-gap: .5rem; column-gap: 1.35rem; }
   footer span { flex-basis: 100%; }
 }
 
+@media (max-width: 22.5rem) {
+  header nav { gap: .55rem; }
+  .brand img + img { width: 27vw; }
+}
 @media print {
   :root { color-scheme: light; background: white; }
   body { padding: 0; }

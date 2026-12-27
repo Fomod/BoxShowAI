@@ -53,18 +53,15 @@
   const pivot = (x,y,r,sx,sy=sx) =>
     `translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy}) translate(${-x} ${-y})`;
 
-  let lookX = 0, lookY = 0, gazeX = 0, gazeY = 0;
-  function draw(move, t, clock) {
+  function draw(move, t) {
     const pulse = (start, peak, hold, end) =>
       ease((t-start)/(peak-start)) * ease((end-t)/(end-hold));
     const still = reduced.matches;
     const [_,x,y,angle,sx,sy,wrist] = still ? rest(0) : pose(moves[move], t);
-    const bob = still ? 0 : Math.sin(clock / 414);
-    const sway = still ? 0 : Math.sin(clock / 626);
-    transform(mascot, `translate(${x + 13*sway} ${y - 31*bob}) ` +
-      pivot(512,510,angle + 4*sway,sx,sy));
+    transform(mascot, `translate(${x} ${y}) ` +
+      pivot(512,510,angle,sx,sy));
     // Flex the cuff while keeping both seams attached to the fist.
-    const bend = wrist - 4*bob;
+    const bend = wrist;
     const dx = -2.8*bend;
     band.setAttribute('d', `M201 646 Q204 651 199 663 L${170+dx*.25} 732
       Q${135+dx} 823 ${203+dx} ${868-2*bend}
@@ -79,9 +76,7 @@
       move === 'jab' ? pulse(740,895,1260,1450) : 0;
     const surprise = isPeek ? pulse(100,240,1310,1540) : 0;
     const blink = pulse(10,85,100,180) + pulse(2210,2285,2300,2390);
-    gazeX += (lookX - gazeX) * .13;
-    gazeY += (lookY - gazeY) * .13;
-    transform(face, `translate(${654 + x*.32 + gazeX} ${405 + y*.17 + gazeY})`);
+    transform(face, `translate(${654 + x*.32} ${405 + y*.17})`);
     transform(eyes, `scale(1 ${1 - .93*blink})`);
     const eye = eyePath(isPeek ? round : happy, surprise + joy);
     update(left, 'd', eye);
@@ -105,41 +100,30 @@
   }
 
   const sequence = ['wink', 'jab', 'peek', 'love'];
-  let start = performance.now() + 620;
-  let action = 0, taps = 0, frame;
-  function animate(now) {
+  // The footer mascot only draws frames after a tap. Idle pages use no animation loop.
+  let taps = 0, frame;
+  button.disabled = false;
+  button.addEventListener('click', () => {
+    cancelAnimationFrame(frame);
+    const move = sequence[[1, 3, 2, 0][taps++ % 4]];
     if (reduced.matches) {
-      syncMotion();
+      draw(move, 970);
       return;
     }
-    const elapsed = now - start;
-    const index = (action + Math.floor(Math.max(0,elapsed)/3500)) % sequence.length;
-    draw(sequence[index], Math.max(0,elapsed) % 3500, now);
-    frame = requestAnimationFrame(animate);
-  }
-
-  button.addEventListener('pointermove', e => {
-    if (reduced.matches || e.pointerType !== 'mouse') return;
-    const box = button.getBoundingClientRect();
-    lookX = ((e.clientX-box.left)/box.width - .5)*54;
-    lookY = ((e.clientY-box.top)/box.height - .5)*58;
-  });
-  button.addEventListener('pointerleave', () => { lookX = lookY = 0; });
-  button.addEventListener('click', () => {
-    action = [1,3,2,0][taps++ % 4];
-    start = performance.now();
-    if (reduced.matches) draw(sequence[action], 970, 0);
-  });
-
-  function syncMotion() {
-    cancelAnimationFrame(frame);
-    if (reduced.matches) {
-      lookX = lookY = gazeX = gazeY = 0;
-      draw('wink', 0, 0);
-    } else {
-      frame = requestAnimationFrame(animate);
+    const start = performance.now();
+    function animate(now) {
+      const elapsed = Math.max(0, now - start);
+      if (elapsed < 2000) {
+        draw(move, elapsed);
+        frame = requestAnimationFrame(animate);
+      } else {
+        draw('wink', 0);
+      }
     }
-  }
-  reduced.addEventListener('change', syncMotion);
-  syncMotion();
+    frame = requestAnimationFrame(animate);
+  });
+  reduced.addEventListener('change', () => {
+    cancelAnimationFrame(frame);
+    draw('wink', 0);
+  });
 })();
