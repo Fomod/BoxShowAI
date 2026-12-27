@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#09090b">
     <title>BOXSHOW AI | Shadowboxing Goes Arcade</title>
-    <meta name="description" content="Turn a shadowboxing clip into a fighting game replay on iPhone. Compare the original punch with virtual mitts, impact effects and a hit counter.">
+    <meta name="description" content="Watch a shadowboxing round before and after BOXSHOW AI adds virtual mitts, punch sounds and a running count. Make your own replay on iPhone.">
     <link rel="canonical" href="https://boxshow.ai/">
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
     <link rel="preload" as="font" href="/assets/ring.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=5">
+    <link rel="stylesheet" href="/style.css?v=6">
     <meta name="robots" content="max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://boxshow.ai/">
@@ -37,7 +37,7 @@
           "name": "BoxShow AI",
           "operatingSystem": "iOS 18 or later",
           "applicationCategory": "MultimediaApplication",
-          "description": "Create fighting game replays from vertical shadowboxing videos on iPhone.",
+          "description": "Create boxing replays with virtual mitts and punch sounds from vertical shadowboxing videos on iPhone.",
           "sameAs": [
             "https://x.com/BoxShowAI",
             "https://www.youtube.com/@BoxShowAI",
@@ -47,6 +47,7 @@
       }
     </script>
     <script src="/glove.js?v=3" defer></script>
+    <script src="/demo.js?v=1" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -73,42 +74,33 @@
           </div>
           <h1 id="headline" class="display"><span>Shadowboxing</span> <span>Goes Arcade.</span></h1>
         </div>
-        <div class="showcase">
-          <fieldset class="compare">
-            <legend class="sr-only">Compare the same punch before and after BOXSHOW AI</legend>
-            <input type="radio" id="before" name="view" value="before">
-            <input type="radio" id="after" name="view" value="after" checked>
-            <div class="poster">
-              <div class="shot">
-                <picture>
-                  <source type="image/avif" srcset="/assets/punch-small.avif 512w, /assets/punch-medium.avif 832w, /assets/punch.avif 1024w" sizes="(max-width: 767px) min(103vw, 608px), min(53vw, 825px)">
-                  <img class="boxer" src="/assets/punch.webp" srcset="/assets/punch-small.webp 640w, /assets/punch.webp 1024w"
-                    sizes="(max-width: 800px) 100vw, 55vw" alt="A boxer throws a straight punch on an outdoor track." width="1024" height="1536" fetchpriority="high">
-                </picture>
-                <picture>
-                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
-                  <img class="fx target" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
-                    sizes="(max-width: 800px) 130vw, 70vw" alt="A virtual blue mitt meets his fist with a pink flash." width="1080" height="1920" fetchpriority="high">
-                </picture>
-                <picture>
-                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
-                  <img class="fx score" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
-                    sizes="(max-width: 800px) 130vw, 70vw" width="1080" height="1920" alt="The arcade counter reads 10 hits.">
-                </picture>
-              </div>
-            </div>
-            <div class="modes">
-              <label for="before">Before</label>
-              <label for="after">
-                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 2q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM16 0q.4 4 4 4.5-3.6.5-4 4.5-.4-4-4-4.5Q15.6 4 16 0Z"/></svg>
-                After
-              </label>
-            </div>
-          </fieldset>
+        <div class="film" id="demo" role="group" aria-label="Shadowboxing before and after BOXSHOW AI">
+          <div class="player">
+            <picture>
+              <source media="(orientation: portrait) and (max-width: 64rem)" srcset="/assets/round-vertical.webp">
+              <img src="/assets/round-wide.webp" width="1280" height="720" fetchpriority="high"
+                alt="Our coach shadowboxes in a ring. The same punch lands on a virtual mitt in the replay.">
+            </picture>
+            <div id="youtube"></div>
+          </div>
+          <div class="film-tools">
+            <button type="button" class="sound" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+                <path class="off" d="m16 9 6 6m0-6-6 6"/>
+              </svg>
+              <span>Sound on</span>
+            </button>
+            <a class="youtube-link" href="https://www.youtube.com/watch?v=bBFfryGaVVU" data-short="https://www.youtube.com/shorts/DKNG4o478PM" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23 7.1a3.3 3.3 0 0 0-2.3-2.3C18.7 4.3 12 4.3 12 4.3s-6.7 0-8.7.5A3.3 3.3 0 0 0 1 7.1a35.9 35.9 0 0 0 0 9.8 3.3 3.3 0 0 0 2.3 2.3c2 .5 8.7.5 8.7.5s6.7 0 8.7-.5a3.3 3.3 0 0 0 2.3-2.3 35.9 35.9 0 0 0 0-9.8ZM9.7 8.6l6.1 3.4-6.1 3.4Z"/></svg>
+              Watch on YouTube<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
         <div class="hook">
-          <p>Turn one clip into a fighting game replay. BOXSHOW AI adds virtual mitts, a hit counter and music matched to your moves.</p>
-          <a class="action" href="#intro">See the manga intro
+          <p>Film a round of shadowboxing. BOXSHOW AI adds virtual mitts, punch sounds and a running count to your replay.</p>
+          <a class="action" href="#compare">See the difference
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
           </a>
         </div>
@@ -133,6 +125,47 @@
               <p>The action freezes. Your face fills a manga panel. BOXSHOW AI draws it from a frame in your clip, right on your iPhone.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="still frame" id="compare" aria-labelledby="still-title">
+        <div class="still-copy">
+          <p class="eyebrow"><i aria-hidden="true"></i>Before &amp; after</p>
+          <h2 class="display" id="still-title">One punch.</h2>
+          <p>Switch between the original frame and the replay to see exactly where the virtual mitt meets the punch.</p>
+        </div>
+        <div class="showcase">
+          <fieldset class="compare">
+            <legend class="sr-only">Compare the same punch before and after BOXSHOW AI</legend>
+            <input type="radio" id="before" name="view" value="before">
+            <input type="radio" id="after" name="view" value="after" checked>
+            <div class="poster">
+              <div class="shot">
+                <picture>
+                  <source type="image/avif" srcset="/assets/punch-small.avif 512w, /assets/punch-medium.avif 832w, /assets/punch.avif 1024w" sizes="(max-width: 767px) min(103vw, 608px), min(53vw, 825px)">
+                  <img class="boxer" src="/assets/punch.webp" srcset="/assets/punch-small.webp 640w, /assets/punch.webp 1024w"
+                    sizes="(max-width: 800px) 100vw, 55vw" alt="A boxer throws a straight punch on an outdoor track." width="1024" height="1536" loading="lazy" fetchpriority="low">
+                </picture>
+                <picture>
+                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
+                  <img class="fx target" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
+                    sizes="(max-width: 800px) 130vw, 70vw" alt="A virtual blue mitt meets his fist with a pink flash." width="1080" height="1920" loading="lazy" fetchpriority="low">
+                </picture>
+                <picture>
+                  <source type="image/avif" srcset="/assets/impact-small.avif 576w, /assets/impact.avif 1080w" sizes="(max-width: 767px) min(127vw, 750px), min(65vw, 1016px)">
+                  <img class="fx score" src="/assets/impact.webp" srcset="/assets/impact-small.webp 720w, /assets/impact.webp 1080w"
+                    sizes="(max-width: 800px) 130vw, 70vw" width="1080" height="1920" alt="The arcade counter reads 10 hits.">
+                </picture>
+              </div>
+            </div>
+            <div class="modes">
+              <label for="before">Before</label>
+              <label for="after">
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 2q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM16 0q.4 4 4 4.5-3.6.5-4 4.5-.4-4-4-4.5Q15.6 4 16 0Z"/></svg>
+                After
+              </label>
+            </div>
+          </fieldset>
         </div>
       </section>
 
