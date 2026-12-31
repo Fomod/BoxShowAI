@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09090b">
+    <title>Free Online Boxing Round Timer with Bell | BOXSHOW AI</title>
+    <meta name="description" content="Start a free boxing timer with a three-minute round, one-minute rest and gym bell sounds. Customize rounds and intervals for shadowboxing, bag work or sparring.">
+    <link rel="canonical" href="https://boxshow.ai/boxing-timer/">
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+    <link rel="preload" as="font" href="/assets/ring.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=7">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boxshow.ai/boxing-timer/">
+    <meta property="og:site_name" content="BOXSHOW AI">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Free Online Boxing Round Timer with Bell | BOXSHOW AI">
+    <meta property="og:description" content="Start a free boxing timer with a three-minute round, one-minute rest and gym bell sounds. Customize rounds and intervals for shadowboxing, bag work or sparring.">
+    <meta property="og:image" content="https://boxshow.ai/assets/share-boxing-timer.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BoxShow AI boxing clock with a three-minute round and a gold bell.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@BoxShowAI">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://boxshow.ai/#website",
+            "name": "BOXSHOW AI",
+            "alternateName": "BoxShowAI",
+            "url": "https://boxshow.ai/",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://boxshow.ai/boxing-timer/#page",
+            "url": "https://boxshow.ai/boxing-timer/",
+            "name": "Free Online Boxing Round Timer with Bell | BOXSHOW AI",
+            "description": "Start a free boxing timer with a three-minute round, one-minute rest and gym bell sounds. Customize rounds and intervals for shadowboxing, bag work or sparring.",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://boxshow.ai/#website"
+            },
+            "about": {
+              "@id": "https://boxshow.ai/#app"
+            },
+            "image": "https://boxshow.ai/assets/share-boxing-timer.jpg",
+            "breadcrumb": {
+              "@id": "https://boxshow.ai/boxing-timer/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://boxshow.ai/boxing-timer/#clock"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://boxshow.ai/#app",
+            "name": "BoxShow AI",
+            "url": "https://boxshow.ai/",
+            "operatingSystem": "iOS 18 or later",
+            "applicationCategory": "MultimediaApplication",
+            "description": "Create boxing highlight videos on iPhone and train with a free round timer.",
+            "installUrl": "https://apps.apple.com/app/id6852002072",
+            "sameAs": [
+              "https://www.instagram.com/boxshowai/",
+              "https://www.youtube.com/@BoxShowAI",
+              "https://www.tiktok.com/@boxshowai",
+              "https://x.com/BoxShowAI"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://boxshow.ai/boxing-timer/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "BOXSHOW AI",
+                "item": "https://boxshow.ai/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Boxing timer",
+                "item": "https://boxshow.ai/boxing-timer/"
+              }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://boxshow.ai/boxing-timer/#clock",
+            "name": "BoxShow AI Boxing Round Timer",
+            "url": "https://boxshow.ai/boxing-timer/",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "description": "Start a free boxing timer with a three-minute round, one-minute rest and gym bell sounds. Customize rounds and intervals for shadowboxing, bag work or sparring."
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/clock.css?v=1">
+    <script src="/clock.js?v=1" defer></script>
+  </head>
+  <body id="top" class="boxing-timer">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead frame">
+      <a class="brand" href="/" aria-label="BoxShow AI home">
+        <img src="/assets/favicon.png" width="42" height="42" alt="">
+        <img src="/assets/wordmark.webp" width="576" height="74" alt="BOXSHOW AI">
+      </a>
+      <nav aria-label="Main">
+        <a class="desktop" href="/#modes">Modes</a>
+        <a class="timer-link" href="#story">The story</a>
+        <a class="desktop" href="/support.html">Support</a>
+        <a class="cta store" href="https://apps.apple.com/app/id6852002072" aria-label="BoxShow AI on the App Store, coming soon">App Store <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="training frame" aria-labelledby="timer-title">
+        <div class="clock-heading">
+          <h1 class="display" id="timer-title">Boxing round timer</h1>
+          <a class="kicker" href="#signals">Bell guide <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a>
+        </div>
+        <div id="clock" data-phase="ready" data-running="false" data-warning="false" role="group" aria-label="Boxing timer">
+          <div class="clock-face">
+            <div class="clock-round">
+              <span id="phase">Ready</span>
+              <span><span class="sr-only">Round </span><span id="current">01</span> / <span id="total">12</span></span>
+            </div>
+            <div class="clock-time" role="timer" aria-label="Time remaining">
+              <svg viewBox="0 0 530 232" preserveAspectRatio="none" focusable="false">
+                <text id="remaining" x="265" y="218" text-anchor="middle" textLength="510" lengthAdjust="spacingAndGlyphs">3:00</text>
+              </svg>
+            </div>
+            <button type="button" id="audio" aria-label="Timer sound" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+                <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+              </svg>
+              <span class="sr-only" data-label>Sound on</span>
+            </button>
+          </div>
+          <div class="clock-deck">
+            <div class="clock-settings">
+              <div role="group" aria-labelledby="rounds-label">
+                <span class="key-name" id="rounds-label">Rounds</span>
+                <span id="rounds" class="key-value" aria-live="polite">12</span>
+                <button type="button" data-adjust="rounds" data-step="-1" aria-label="Remove one round">−</button>
+                <button type="button" data-adjust="rounds" data-step="1" aria-label="Add one round">+</button>
+              </div>
+              <div role="group" aria-labelledby="work-label">
+                <span class="key-name" id="work-label">Round time</span>
+                <span id="work" class="key-value" aria-live="polite">3:00</span>
+                <button type="button" data-adjust="work" data-step="-1" aria-label="Shorten each round by ten seconds">−</button>
+                <button type="button" data-adjust="work" data-step="1" aria-label="Lengthen each round by ten seconds">+</button>
+              </div>
+              <div role="group" aria-labelledby="rest-label">
+                <span class="key-name" id="rest-label">Rest time</span>
+                <span id="rest" class="key-value" aria-live="polite">1:00</span>
+                <button type="button" data-adjust="rest" data-step="-1" aria-label="Shorten each rest by ten seconds">−</button>
+                <button type="button" data-adjust="rest" data-step="1" aria-label="Lengthen each rest by ten seconds">+</button>
+              </div>
+            </div>
+            <button type="button" id="reset" aria-label="Reset timer">Reset</button>
+            <button type="button" id="play" aria-label="Start timer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-triangle" d="M6 2.5 21 12 6 21.5Z"/>
+                <path class="play-bars" d="M5 3h5v18H5zM14 3h5v18h-5z"/>
+              </svg>
+              <span data-label>Start</span>
+            </button>
+            <div class="clock-bell">
+              <img src="/assets/wordmark.webp" alt="BOXSHOW AI" width="576" height="74">
+              <button type="button" id="bell" aria-label="Ring the bell" title="Ring the bell">
+                <img src="/assets/sticker.webp" width="380" height="380" alt="">
+              </button>
+            </div>
+          </div>
+          <div id="cue-status" role="status" aria-live="polite" aria-atomic="true"></div>
+          <noscript>Enable JavaScript to run the timer.</noscript>
+        </div>
+        <p class="clock-note">Keep this page visible for sound. Tap the gold bell to test it.</p>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="frame">
+          <div>
+            <p class="kicker">A note from the designer</p>
+            <h2 id="story-title">A clock for the corner.</h2>
+            <p>Halfway through a round, I only give the clock a glance. I want to see the time from the far corner and get my eyes back on the gloves in front of me.</p>
+            <p>For such a familiar piece of gym equipment, the boxing timer felt decades overdue for a redesign. I started with the one thing I already bring to every session, my iPhone.</p>
+            <p>That’s why the numbers fill the screen. I gave the keys a little depth and the bell its own striker, right down to the tiny pink glove.</p>
+          </div>
+          <div>
+            <div class="clock-photo">
+            <img src="/assets/timer.webp" srcset="/assets/timer-small.webp 940w, /assets/timer.webp 1960w" sizes="(max-width: 760px) 91vw, 54vw" width="1960" height="902" loading="lazy" alt="The BoxShow AI iPhone timer set to 12 three-minute rounds, one minute of rest and a gold bell button.">
+          </div>
+            <p class="caption-ios">BoxShow AI for iPhone &nbsp; / &nbsp; Coming soon</p>
+          </div>
+        </div>
+      </section>
+      <div class="details frame">
+        <section aria-labelledby="setup">
+          <h2 id="setup">Set your rounds</h2>
+          <p>Choose 1–24 rounds, from 10 seconds to 10 minutes each. Set up to 5 minutes of rest, or choose zero for back-to-back rounds.</p>
+          <p>Press <strong>Start</strong> to begin. Pause to take a break, or reset to change your intervals.</p>
+          <p>The iPhone timer works offline. Tap <strong>3:00</strong> on the BoxShow AI home screen to open it for free.</p>
+          <a class="cta store" href="https://apps.apple.com/app/id6852002072" aria-label="BoxShow AI on the App Store, coming soon">App Store <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        </section>
+        <section id="signals" aria-labelledby="sounds">
+          <h2 id="sounds">Know the sounds</h2>
+          <dl>
+            <div><dt>Start a round</dt><dd>One bell</dd></div>
+            <div><dt>10 seconds left</dt><dd>Three claps</dd></div>
+            <div><dt>Start resting</dt><dd>Two bells</dd></div>
+            <div><dt>10 seconds of rest left</dt><dd>Whistle</dd></div>
+            <div><dt>Workout over</dt><dd>Three bells</dd></div>
+          </dl>
+          <p class="small">A 10-second interval plays only its starting cue.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="frame">
+      <span>© 2026 BOXSHOW AI</span>
+      <nav aria-label="Resources">
+        <a href="/">Home</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a class="up" href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </body>
+</html>
